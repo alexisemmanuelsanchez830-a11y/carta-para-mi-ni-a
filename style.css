@@ -1,0 +1,125 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffb6d9, #ffcce6);
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+}
+
+.envelope {
+    width: 320px;
+    height: 220px;
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff5c9d;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.paper {
+    position: absolute;
+    width: 330px;
+    height: 420px;
+    background: white;
+    left: -5px;
+    top: 20px;
+    padding: 35px;
+    border-radius: 8px;
+    transform: translateY(80px) scale(0.8);
+    opacity: 0;
+    transition: 1.5s ease;
+    z-index: 1;
+}
+
+.paper h1 {
+    color: #ff3d8d;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.paper p {
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.heart {
+    font-size: 35px;
+}
+
+.flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 120px solid #ff8fc1;
+    top: 0;
+    left: 0;
+    transform-origin: top;
+    transition: 1s;
+    z-index: 3;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .paper {
+    transform: translateY(-230px) scale(1.1);
+    opacity: 1;
+    z-index: 4;
+}
+
+.instruction {
+    margin-top: 30px;
+    color: white;
+    font-size: 18px;
+}
+
+.page2 {
+    position: absolute;
+    width: 100%;
+    height: 140%;
+    background: white;
+    top: -40px;
+    left: 0;
+    padding: 45px;
+    border-radius: 8px;
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: 1s ease;
+    overflow-y:auto;
+}
+
+.paper.showPage2 .page2 {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.paper.showPage2 > *:not(.page2) {
+    opacity: 0;
+}
